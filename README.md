@@ -17,9 +17,9 @@ holm @<your-node> app install github.com/holmhq/packaged-apps/excalidraw \
   --host draw.example.com
 ```
 
-That's all: no containers and no separate database. Holm checks the package against its published checksum first.
+Nothing is built on your server. Each app here is already built and tested, so `holm` downloads the finished files, checks them against the published checksum and sends them to your node. Holm brings the web server, database, sign-in and live updates, so there are no containers to run.
 
-New to Holm? [Set up a node](https://holmhq.com) first, or ask your coding agent to do it.
+You need a Holm node, and a domain that points to it (`draw.example.com` above). New to Holm? [Set up a node](https://holmhq.com) first, or ask your coding agent to do it.
 
 ## Apps
 
