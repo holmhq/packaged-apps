@@ -24,6 +24,7 @@
       },
       "subtitle": "Decode, decrypt and inspect data",
       "category": "Security",
+      "featured": false,
       "description": "Drag steps into a recipe to decode, decrypt, compress, compare and inspect data, and see the result as you type.\n\nEverything runs in your browser. What you paste is never sent to the server, which makes it a safe place for a team to look at tokens, logs and suspicious files.",
       "whatsNew": "First package of CyberChef 11.7.0.",
       "screenshots": [
@@ -59,6 +60,7 @@
       },
       "subtitle": "Team diagrams, edited together",
       "category": "Design",
+      "featured": true,
       "description": "Make flowcharts, network maps, org charts and floor plans in the draw.io editor, saved on your own server. Send a link and your team edits the same diagram at the same time.\n\nSign in to keep a list of your diagrams. Anyone who can sign in and has a diagram's link can open and edit it.",
       "whatsNew": "First package of draw.io 33.0.7, with saving, sharing and live editing.",
       "screenshots": [
@@ -94,6 +96,7 @@
       },
       "subtitle": "A whiteboard for sketching together",
       "category": "Design",
+      "featured": true,
       "description": "Sketch ideas, flows and plans on an endless whiteboard that looks hand-drawn, together with your team. Start a live room and everyone with the link draws at the same time.\n\nRooms and share links are kept on your own server and encrypted before they leave your browser, so not even the server's owner can read them. Your own drawing stays in your browser until you share it.",
       "whatsNew": "First package of Excalidraw 0.18.1, with live rooms and share links on Holm.",
       "screenshots": [
@@ -104,6 +107,42 @@
           "height": 800,
           "hash": "47c9c6913071",
           "size": 81157
+        }
+      ]
+    },
+    {
+      "name": "svgomg",
+      "path": "svgomg",
+      "version": "1.16.0-holm.1",
+      "tag": "svgomg/v1.16.0-holm.1",
+      "h1": "h1:LSPLw1XHWm+yhR1AVhTw4CESf4vZMZMtEkGCtShAmyg=",
+      "recipe": "39f2677d3596883f",
+      "files": 18,
+      "size": 619807,
+      "title": "SVGOMG",
+      "themeColor": "#303f9f",
+      "maker": "Holm",
+      "packaged": true,
+      "original": {
+        "name": "SVGOMG",
+        "maker": "Jake Archibald",
+        "url": "https://github.com/jakearchibald/svgomg",
+        "release": "v1.16.0",
+        "license": "MIT"
+      },
+      "subtitle": "Make SVG files smaller",
+      "category": "Design",
+      "featured": false,
+      "description": "Open or paste an SVG and get a smaller one that looks the same. Change a setting and see the picture and the file size change with it.\n\nIt runs in your browser: the drawings you open are never sent to the server, and the app contacts no one else. After the first visit it also works without a connection.",
+      "whatsNew": "First package of SVGOMG 1.16.0.",
+      "screenshots": [
+        {
+          "path": "apps/svgomg/listing/sign.png",
+          "alt": "A bakery sign in SVGOMG, with its size before and after and the list of settings",
+          "width": 1280,
+          "height": 800,
+          "hash": "4f1172605356",
+          "size": 99034
         }
       ]
     }
