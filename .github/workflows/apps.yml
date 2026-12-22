@@ -26,6 +26,9 @@ jobs:
       - run: curl -fsSL https://holmhq.com/install.sh | bash -s -- --mode cli && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - run: bash scripts/node.sh up && bash scripts/node.sh cli app validate dist/${{ matrix.app }} --spec-v1 && bash scripts/node.sh deploy ${{ matrix.app }} && bash scripts/node.sh people ${{ matrix.app }}
       - run: for t in ${{ matrix.tests }}; do node tests/$t.mjs; done
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: "failed-${{ matrix.app }}", path: .node/fail-*.png, include-hidden-files: true, retention-days: 5 }
       - uses: actions/upload-artifact@v4
         with: { name: "${{ matrix.app }}", path: "dist/${{ matrix.app }}", retention-days: 5 }
   publish:

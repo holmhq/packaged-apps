@@ -18,7 +18,7 @@
       "sha256": "8860c4eea8b35e6a1d2ab1ad34a207494787fdce4141f7b60b8b3837fb3a7acd"
     }
   },
-  "changes": "None to the app. This is the project's own release build, with its start page renamed to index.html.",
+  "changes": "None to the app. This is the project's own release build, with its start page renamed to index.html and a content security policy that lets its background workers start.",
   "copy": [
     {
       "from": "release",

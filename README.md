@@ -19,6 +19,7 @@ holm @<peer> app install github.com/holmhq/packaged-apps/excalidraw --host draw.
 ## Good to know
 
 - **Excalidraw** rooms are open to anyone with the link, as on excalidraw.com, and so is starting one. The text-to-diagram AI is off, because it sends text to Excalidraw's own service.
+- When two people draw in Excalidraw at the same instant, one side can show a shape's last step up to 20 seconds late. That is how Excalidraw syncs, not something this package adds.
 - **draw.io** diagrams can be opened and edited by anyone who can sign in to the app and has the link. One diagram can be up to about 900 KB compressed.
 - Holm accepts 1 MiB per request unless its owner raises `runtime.request_body_max_bytes`. Pictures are split to fit; an Excalidraw share link for a very large drawing is not.
 - No app calls any other server on its own. The tests fail if one does. Links a person clicks still go where they say.

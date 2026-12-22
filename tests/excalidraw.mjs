@@ -24,12 +24,18 @@ const before = await colours(a)
 await box(b, 800, 480)
 await until(async () => await colours(a) > before + 100, 'the first person sees the second one draw, live')
 
-// Three quick edits at once still arrive on both sides.
-await Promise.all([box(a, 250, 500), box(b, 950, 250)])
-await a.mouse.move(640, 700); await b.mouse.move(640, 700)
-await until(async () => Math.abs(await colours(a) - await colours(b)) < 40, 'both sides end with the same drawing after drawing at once')
-
-// Everyone leaves; the room is still there.
+// Both draw at once, again and again. Compare the shapes themselves, copied from each side.
+// Excalidraw can hold back one last step if a teammate's change lands at that moment; its own
+// full resync, every 20 seconds, puts that right. So this allows for one resync.
+const shapes = async (page) => {
+  await page.keyboard.press('Escape')
+  await page.keyboard.press('Control+a'); await page.keyboard.press('Control+c')
+  const { elements = [] } = JSON.parse(await page.evaluate(() => navigator.clipboard.readText()).catch(() => '{}') || '{}')
+  await page.keyboard.press('Escape')
+  return elements.map((e) => [e.id, e.version, e.x, e.y, e.width, e.height].join()).sort()
+}
+for (let round = 0; round < 3; round++) await Promise.all([box(a, 250, 450 + round * 70), box(b, 900, 200 + round * 70)])
+await until(async () => { const one = await shapes(a), two = await shapes(b); return one.length === 8 && one.join() === two.join() }, 'both sides end with the same eight shapes after drawing at once', 26_000)
 const roomId = room.match(/#room=([a-f0-9]+)/)[1]
 const version = async () => (await (await b.request.get(at('excalidraw', `/api/live/scene?room=${roomId}`))).json()).version || 0
 const early = await version()

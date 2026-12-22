@@ -9,7 +9,7 @@ export const browser = await chromium.launch({
   executablePath: [process.env.CHROMIUM, '/usr/bin/google-chrome', '/usr/bin/chromium'].find((p) => p && existsSync(p)),
   args: ['--host-resolver-rules=MAP *.holm.localhost 127.0.0.1'],
 })
-const outside = new Set(), errors = []
+const outside = new Set(), errors = [], pages = [], said = []
 let passed = 0
 
 export async function visitor(app, session) {
@@ -18,14 +18,20 @@ export async function visitor(app, session) {
   context.on('request', (request) => { const { protocol, hostname } = new URL(request.url()); if (/^(http|ws)/.test(protocol) && !hostname.endsWith('holm.localhost')) outside.add(request.url()) })
   const page = await context.newPage()
   page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (m) => m.type() === 'error' && said.push(m.text()))
+  pages.push(page)
   page.setDefaultTimeout(20_000)
   return page
 }
+// A failed run leaves pictures of every open page and what the browser complained about.
+process.on('uncaughtExceptionMonitor', () => console.log('browser said:', [...new Set(said), ...errors].slice(0, 12).join('\n  ')))
+async function snap() { let n = 0; for (const page of pages) if (!page.isClosed()) await page.screenshot({ path: new URL(`../.node/fail-${++n}.png`, import.meta.url).pathname }).catch(() => {}) }
 export const ok = (value, what) => { if (!value) throw new Error(`FAILED: ${what}`); passed++; console.log(`  ok  ${what}`) }
 export async function until(check, what, ms = 15_000) {
   const end = Date.now() + ms
   let last
   while (Date.now() < end) { try { if (last = await check()) return ok(last, what) } catch (error) { last = error.message } await new Promise((r) => setTimeout(r, 150)) }
+  await snap()
   throw new Error(`FAILED: ${what} (last: ${JSON.stringify(last)})`)
 }
 export async function finish() {
