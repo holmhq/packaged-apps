@@ -40,12 +40,19 @@ export const versionOf = (tag) => `${tag.match(/(\d+)\.(\d+)(?:\.(\d+))?$/).slic
 const shortHash = (file) => sha256(readFileSync(file)).toString('hex').slice(0, 12)
 const pngSize = (file) => { const b = readFileSync(file); return [b.readUInt32BE(16), b.readUInt32BE(20)] }
 
+// A store icon: one black path in a 24 by 24 frame, the form `holm app identity symbol` writes.
+export function symbol(app) {
+  const file = at('apps', app, 'listing', 'symbol.svg')
+  const match = existsSync(file) && /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 24 24"><path d="([MLHVCSQTAZ0-9. -]{1,8000})" fill="#000000" fill-rule="nonzero"\/><\/svg>\n$/.exec(readFileSync(file, 'utf8'))
+  return match ? match[1] : null
+}
+
 // What a store shows. The same shape as the listings in holmhq/unofficial-apps, plus who made
 // the original: Holm is the maker of the package, never of the app.
 export function listing(app) {
   const { title, description, themeColor, upstream } = recipe(app), dir = at('apps', app, 'listing'), data = json(join(dir, 'listing.json'))
   return {
-    title, themeColor, maker: 'Holm', packaged: true,
+    title, themeColor, symbol: symbol(app), maker: 'Holm', packaged: true,
     original: { name: upstream.name, maker: upstream.maker, url: upstream.repo, release: upstream.tag, license: upstream.license },
     subtitle: data.subtitle, category: data.category, featured: data.featured === true, description: data.description || description, whatsNew: data.whatsNew || '',
     screenshots: (data.screenshots || []).map(({ file, alt }) => {

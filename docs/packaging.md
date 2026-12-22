@@ -143,9 +143,15 @@ The test node is thrown away afterwards. It accepts Holm's usage licence for you
 ## 6. Finish
 
 1. Fill in `listing/listing.json` and add at least one PNG screenshot, 1280 × 800, with made-up data. `apps/*/shots.mjs` show how to take one with a script.
-2. Write the app's `README.md`: what works, what doesn't, and who can see what.
-3. Run `node scripts/check.mjs <name>`. It names anything missing.
-4. Open a pull request with only `apps/<name>/` in it. Don't touch `index.json` or the README's app list; both are written when the app is released.
+2. Add a store icon, `listing/symbol.svg`. Use a plain picture of what the app does, not upstream's logo, which is often a trademark. A filled icon from [Material Design Icons](https://icon-sets.iconify.design/mdi/) works well:
+   ```sh
+   curl -fsS https://api.iconify.design/mdi/draw.svg -o work/icon.svg
+   mkdir -p work/icon && echo '{}' > work/icon/holm.json
+   holm app identity symbol work/icon.svg work/icon --force && cp work/icon/holm.symbol.svg apps/<name>/listing/symbol.svg
+   ```
+3. Write the app's `README.md`: what works, what doesn't, and who can see what.
+4. Run `node scripts/check.mjs <name>`. It names anything missing.
+5. Open a pull request with only `apps/<name>/` in it. Don't touch `index.json` or the README's app list; both are written when the app is released.
 
 ## Traps we have already hit
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Is every recipe complete and safe to build? node scripts/check.mjs [app]
 import { existsSync, readFileSync, statSync } from 'node:fs'
-import { LICENSES, apps, at, digest, index, json, listing, recipe, releases, tests, walk } from './recipes.mjs'
+import { LICENSES, apps, at, digest, index, json, listing, recipe, releases, symbol, tests, walk } from './recipes.mjs'
 
 const only = process.argv[2], problems = []
 for (const app of only ? [only] : apps()) {
@@ -28,6 +28,7 @@ for (const app of only ? [only] : apps()) {
     const l = json(here('listing', 'listing.json'))
     for (const key of ['subtitle', 'category', 'description']) if (!l[key]) say(`listing.json needs "${key}"`)
     if ((l.description || '').split('\n\n')[0].length > 300) say("the listing's first paragraph is at most 300 characters")
+    if (!symbol(app)) say('listing/symbol.svg is missing, or not in the form `holm app identity symbol` writes')
     for (const { file, alt } of l.screenshots || []) {
       if (!/^[\w-]+\.png$/.test(file || '') || !existsSync(here('listing', file))) say(`screenshot ${file} must be a PNG in listing/`)
       else if (statSync(here('listing', file)).size > 600 * 1024) say(`screenshot ${file} is over 600 KB`)

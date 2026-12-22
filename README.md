@@ -100,4 +100,4 @@ apps/<name>/overlay/     ─►  add the Holm server and settings
 
 ## Licence
 
-The recipes and Holm parts are [MIT](LICENSE). Every app keeps its own licence, included in its package. These are independent packages, not made or endorsed by the projects they come from, and names and logos belong to their owners. Report security problems [privately](SECURITY.md).
+The recipes and Holm parts are [MIT](LICENSE). Every app keeps its own licence, included in its package. These are independent packages, not made or endorsed by the projects they come from, and names and logos belong to their owners. The store icons in `listing/` are from [Material Design Icons](https://github.com/Templarian/MaterialDesign) (Apache-2.0), not upstream's logos. Report security problems [privately](SECURITY.md).
