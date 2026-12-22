@@ -1,0 +1,25 @@
+{
+  "name": "drawio",
+  "title": "Diagrams",
+  "description": "Team diagrams with the draw.io editor: saved on your own server and edited together, live.",
+  "version": "33.0.7-holm.1",
+  "themeColor": "#b45309",
+  "ds": {
+    "search": {
+      "exclude": [
+        "patches",
+        "diagrams",
+        "people"
+      ]
+    },
+    "indexes": {
+      "patches": [
+        "diagram"
+      ],
+      "people": [
+        "member",
+        "diagram"
+      ]
+    }
+  }
+}
