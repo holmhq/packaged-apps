@@ -47,7 +47,7 @@ export function listing(app) {
   return {
     title, themeColor, maker: 'Holm', packaged: true,
     original: { name: upstream.name, maker: upstream.maker, url: upstream.repo, release: upstream.tag, license: upstream.license },
-    subtitle: data.subtitle, category: data.category, description: data.description || description, whatsNew: data.whatsNew || '',
+    subtitle: data.subtitle, category: data.category, featured: data.featured === true, description: data.description || description, whatsNew: data.whatsNew || '',
     screenshots: (data.screenshots || []).map(({ file, alt }) => {
       const [width, height] = pngSize(join(dir, file))
       return { path: `apps/${app}/listing/${file}`, alt, width, height, hash: shortHash(join(dir, file)), size: statSync(join(dir, file)).size }

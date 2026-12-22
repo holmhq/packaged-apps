@@ -38,8 +38,8 @@ for (let round = 0; round < 3; round++) await Promise.all([box(a, 250, 450 + rou
 await until(async () => { const one = await shapes(a), two = await shapes(b); return one.length === 8 && one.join() === two.join() }, 'both sides end with the same eight shapes after drawing at once', 26_000)
 const roomId = room.match(/#room=([a-f0-9]+)/)[1]
 const version = async () => (await (await b.request.get(at('excalidraw', `/api/live/scene?room=${roomId}`))).json()).version || 0
-const early = await version()
-await until(async () => await version() > early, 'the room is saved while people draw (upstream does this every 20 seconds)', 30_000)
+const drawn = async () => (await shapes(a)).reduce((sum, shape) => sum + +shape.split(',')[1], 0)
+await until(async () => await version() === await drawn(), 'the room is saved exactly as drawn (upstream does this every 20 seconds)', 45_000)
 const pixels = await colours(b)
 await a.context().close(); await b.context().close()
 const c = await visitor('excalidraw')

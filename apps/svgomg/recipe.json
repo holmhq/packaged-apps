@@ -1,0 +1,44 @@
+{
+  "app": "svgomg",
+  "version": "1.16.0-holm.1",
+  "title": "SVGOMG",
+  "description": "Make SVG files smaller, and see the result as you change the settings. Everything runs in your browser.",
+  "themeColor": "#303f9f",
+  "upstream": {
+    "name": "SVGOMG",
+    "maker": "Jake Archibald",
+    "repo": "https://github.com/jakearchibald/svgomg",
+    "tag": "v1.16.0",
+    "commit": "436ceb67086cefa7f33676ff08a487a702d05307",
+    "license": "MIT"
+  },
+  "changes": "Upstream source is not edited. After its own build, the package takes out Google Analytics, the forced jump to HTTPS and the link to upstream's preview picture, ties the offline copy to the package's version, and adds a content security policy that lets the preview show but blocks other servers.",
+  "build": {
+    "node": "22",
+    "add": {
+      "build/holm.mjs": "holm.mjs",
+      "recipe.json": "holm.recipe.json"
+    },
+    "run": [
+      "npm ci --ignore-scripts --no-audit --no-fund",
+      "npm run build",
+      "node holm.mjs"
+    ]
+  },
+  "copy": [
+    {
+      "from": "build",
+      "to": "web",
+      "skip": [
+        ".well-known",
+        "config.json",
+        "head.css"
+      ]
+    }
+  ],
+  "forbid": [
+    "google-analytics.com",
+    "UA-58850134",
+    "jakearchibald.github.io"
+  ]
+}

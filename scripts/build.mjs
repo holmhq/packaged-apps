@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Turn a recipe into a finished Holm app folder: node scripts/build.mjs <app> [--keep | --assemble]
+// Turn a recipe into a finished Holm app folder: node scripts/build.mjs <app> [--fetch | --keep | --assemble]
+// --fetch only downloads the source, so you can look at it.
 // --keep reuses the fetched source; --assemble also skips upstream's build.
 // Fetches upstream at the pinned commit (or a checksum-pinned release file), runs its own
 // build, then lays the recipe's overlay on top. Output: dist/<app>. Upstream is never patched.
@@ -35,6 +36,7 @@ if (!existsSync(src)) {
 }
 if (existsSync(join(src, '.git')) && git('rev-parse', 'HEAD') !== up.commit) throw new Error('upstream is not at the pinned commit')
 
+if (process.argv.includes('--fetch')) { console.log(`${up.name} ${up.tag} is in work/${app}`); process.exit(0) }
 for (const [from, to] of Object.entries(recipe.build?.add || {})) cpSync(join(recipeDir, from), join(src, to))
 for (const run of assemble ? [] : recipe.build?.run || []) {
   console.log(`$ ${run}`)

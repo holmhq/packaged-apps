@@ -10,7 +10,7 @@ Holm runs JavaScript request handlers beside static files, with storage, sign-in
 
 | Upstream | What to do | Example here |
 | --- | --- | --- |
-| Runs in the browser, no server | Copy its build | `cyberchef` |
+| Runs in the browser, no server | Copy its build, minus analytics | `svgomg`, `cyberchef` |
 | Runs in the browser, but saves or syncs through a hosted service | Swap that service's library at build time | `excalidraw` |
 | Can be embedded and controlled with messages | Put a small app of your own around it | `drawio` |
 | Has a small server, under about 30 routes | Rewrite the server as `api/main.js` | none yet |
@@ -26,9 +26,10 @@ It also needs:
 
 ```sh
 node scripts/new.mjs svgomg jakearchibald/svgomg
+node scripts/build.mjs svgomg --fetch      # puts upstream's source in work/svgomg
 ```
 
-This finds the newest release, its commit and its licence, guesses the build, and writes `apps/svgomg/` with `TODO` wherever it needs you:
+The first command finds the newest release, its commit and its licence, guesses the build, and writes `apps/svgomg/` with `TODO` wherever it needs you. Read the source before you fill those in: you need to know where the build ends up, what it loads from elsewhere, and what its server does.
 
 ```text
 apps/<name>/
@@ -67,6 +68,8 @@ You need Node 22 or newer, git, and the [`holm`](https://holmhq.com) command. Ch
 - Install from upstream's lockfile, with install scripts off unless the build truly needs them.
 - Only `web/` is public. `api/` is private. `LICENSE`, `README.md` and `holm.json`'s name and version are written for you.
 - Leave out source maps (automatic), sitemaps, and files that only make sense on upstream's own site.
+
+**Change the result, not the source.** To take out analytics or fix an address, add a script to `build/`, copy it in with `add`, and run it after upstream's build. Editing built files is fine; editing upstream's source is not. `scripts/change.mjs` makes each change insist on exactly one match, so a new release that moves something stops the build. `apps/svgomg/build/holm.mjs` is a short example. `add` can copy `recipe.json` in too, if the build needs the package's version.
 
 **Use a finished release.** If upstream publishes a built zip, skip the build: add `"file": { "url", "sha256" }` and `"sparse": ["/LICENSE"]` to `upstream`, and copy from `release`. See `apps/cyberchef/recipe.json`.
 
@@ -136,13 +139,15 @@ The test node is thrown away afterwards. It accepts Holm's usage licence for you
 1. Fill in `listing/listing.json` and add at least one PNG screenshot, 1280 × 800, with made-up data. `apps/*/shots.mjs` show how to take one with a script.
 2. Write the app's `README.md`: what works, what doesn't, and who can see what.
 3. Run `node scripts/check.mjs <name>`. It names anything missing.
-4. Open a pull request with only `apps/<name>/` in it. Don't touch `index.json`; it is written when the app is released.
+4. Open a pull request with only `apps/<name>/` in it. Don't touch `index.json` or the README's app list; both are written when the app is released.
 
 ## Traps we have already hit
 
 | What you see | Why | What to do |
 | --- | --- | --- |
-| Blank app, and the console mentions Content Security Policy | Holm's default policy blocks workers started from `blob:` addresses | Set your own policy in `overlay/holm.json`, as `apps/cyberchef` does |
+| Blank app, or an empty preview, and the console mentions Content Security Policy | Holm's default policy blocks workers from `blob:` addresses and frames from `data:` addresses | Set your own policy in `overlay/holm.json`. Start from `apps/svgomg`, which allows no other server, and add only what the app needs, such as `worker-src 'self' blob:` |
+| People keep seeing the old version after an update | Upstream's service worker caches by its own version, so our next revision looks the same to it | Put the package's version in the cache name, as `apps/svgomg` does, or leave the service worker out |
+| The page jumps to `https://` and fails on the test node | Upstream forces HTTPS | Take that out after the build; the node's owner decides |
 | `over … characters and Holm allows 100,000` | Holm limits the total length of public file addresses, not only the number of files | `skip` files, or serve some from `api/`, as `apps/drawio` does with its icons |
 | Saving something large answers 413 | A request may be 1 MiB unless the node's owner raises it | Send it in parts, as `apps/excalidraw/build/store.ts` does |
 | An address answers 400 | Holm refuses `%2F`, `%5C` and `%2E` in a path | Put such values in the query string |

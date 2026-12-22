@@ -13,7 +13,8 @@ export const at = (app, path = '/') => `http://${app}.holm.localhost:${PORT}${pa
 export const people = (app) => JSON.parse(readFileSync(new URL(`../.node/people-${app}.json`, import.meta.url)))
 export const browser = await chromium.launch({
   executablePath: [process.env.CHROMIUM, chromium.executablePath(), '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/chromium'].find((p) => p && existsSync(p)),
-  args: ['--host-resolver-rules=MAP *.holm.localhost 127.0.0.1'],
+  // The second flag avoids a Playwright crash on apps that keep reloading a sandboxed preview.
+  args: ['--host-resolver-rules=MAP *.holm.localhost 127.0.0.1', '--disable-features=IsolateSandboxedIframes'],
 })
 const outside = new Set(), errors = [], pages = [], said = []
 let passed = 0
@@ -30,7 +31,7 @@ export async function visitor(app, session) {
   return page
 }
 // A failed run leaves pictures of every open page and what the browser complained about.
-process.on('uncaughtExceptionMonitor', () => console.log('browser said:', [...new Set(said), ...errors].slice(0, 12).join('\n  ')))
+process.on('uncaughtExceptionMonitor', () => console.log('browser said:', [...new Set(said), ...errors].slice(0, 12).join('\n  '), outside.size ? `\ncalled other servers: ${[...outside].join(' ')}` : ''))
 async function snap() { let n = 0; for (const page of pages) if (!page.isClosed()) await page.screenshot({ path: new URL(`../.node/fail-${++n}.png`, import.meta.url).pathname }).catch(() => {}) }
 export const ok = (value, what) => { if (!value) throw new Error(`FAILED: ${what}`); passed++; console.log(`  ok  ${what}`) }
 export async function until(check, what, ms = 15_000) {

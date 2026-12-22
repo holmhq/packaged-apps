@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { ROOT, digest, index as current, listing, sha256 as sha } from './recipes.mjs'
+import { ROOT, digest, index as current, listing, recipe, sha256 as sha } from './recipes.mjs'
 
 const push = process.argv.includes('--push')
 const git = (args, env = {}) => execFileSync('git', args, { cwd: ROOT, maxBuffer: 64 << 20, env: { ...process.env, ...env } }).toString().trim()
@@ -32,3 +32,15 @@ for (const app of (existsSync(join(ROOT, 'dist')) ? readdirSync(join(ROOT, 'dist
 // Words and pictures can change without a new version.
 index.apps = index.apps.map(({ name, path, version, tag, h1, recipe, files, size }) => ({ name, path, version, tag, h1, recipe, files, size, ...listing(name) }))
 writeFileSync(join(ROOT, 'index.json'), JSON.stringify(index, null, 2) + '\n')
+
+// The README's app list, two to a row, and its list of wanted apps without the ones we now have.
+const card = ({ name, original, screenshots }) => {
+  const { title, description } = recipe(name), [shot] = screenshots
+  return `<td width="50%" valign="top"><a href="apps/${name}/"><img src="${shot.path}" alt="${shot.alt}"></a>\n<h3>${title}</h3>\n${description}<br><br>\n<code>${name}</code> · by <a href="${original.url}">${original.maker}</a> · ${original.license} · <a href="apps/${name}/">good to know</a></td>`
+}
+const inOrder = [...index.apps].sort((a, b) => b.featured - a.featured || a.name.localeCompare(b.name))
+const cards = [...inOrder.map(card), '<td width="50%" valign="top"><br><h3>Yours next?</h3>\nIs there an app your team can\'t do without? <a href="#package-an-app-you-like">Package it</a>, or <a href="https://github.com/holmhq/packaged-apps/issues/new?template=app-request.yml">ask for it</a>.</td>']
+const rows = []
+for (let i = 0; i < cards.length; i += 2) rows.push(`<tr>\n${cards.slice(i, i + 2).join('\n')}\n</tr>`)
+const readme = readFileSync(join(ROOT, 'README.md'), 'utf8').replace(/<!-- apps -->[\s\S]*<!-- \/apps -->/, () => `<!-- apps -->\n<table>\n${rows.join('\n')}\n</table>\n<!-- /apps -->`)
+writeFileSync(join(ROOT, 'README.md'), readme.split('\n').filter((line) => !(line.startsWith('| [') && index.apps.some((a) => line.includes(`](${a.original.url})`)))).join('\n'))

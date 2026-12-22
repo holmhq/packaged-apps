@@ -2,7 +2,7 @@
 
 <h1 align="center">Packaged apps for Holm</h1>
 
-<p align="center">Install an open-source app on your own server with one command.<br>Your team signs in, and your data stays with you.</p>
+<p align="center">Install an open-source app on your own server with one command.<br>Your team uses it, and your data stays with you.</p>
 
 <p align="center"><a href="#install-one">Install one</a> · <a href="#apps">Apps</a> · <a href="#package-an-app-you-like">Package an app</a> · <a href="docs/packaging.md">The guide</a> · <a href="https://holmhq.com">What is Holm?</a></p>
 
@@ -13,7 +13,8 @@
 ## Install one
 
 ```sh
-holm @<your-node> app install github.com/holmhq/packaged-apps/excalidraw --host draw.example.com
+holm @<your-node> app install github.com/holmhq/packaged-apps/excalidraw \
+  --host draw.example.com
 ```
 
 That's all: no containers and no separate database. Holm checks the package against its published checksum first.
@@ -22,26 +23,34 @@ New to Holm? [Set up a node](https://holmhq.com) first, or ask your coding agent
 
 ## Apps
 
+<!-- apps -->
 <table>
 <tr>
-<td width="50%" valign="top"><a href="apps/excalidraw/"><img src="apps/excalidraw/listing/room.png" alt="Three people on one Excalidraw whiteboard"></a>
-<h3>Excalidraw</h3>
-A whiteboard for sketching together. Live rooms and share links are encrypted and kept on your server.<br><br>
-<code>excalidraw</code> · by <a href="https://github.com/excalidraw/excalidraw">Excalidraw</a> · MIT · <a href="apps/excalidraw/">good to know</a></td>
-<td width="50%" valign="top"><a href="apps/drawio/"><img src="apps/drawio/listing/editor.png" alt="A network map in the draw.io editor"></a>
-<h3>Diagrams, with draw.io</h3>
-Flowcharts, network maps and org charts. Sign in, send a link, and edit the same diagram at the same time.<br><br>
+<td width="50%" valign="top"><a href="apps/drawio/"><img src="apps/drawio/listing/editor.png" alt="A network map open in the draw.io editor, with the diagram's name and a Copy link button above it"></a>
+<h3>Diagrams</h3>
+Team diagrams with the draw.io editor: saved on your own server and edited together, live.<br><br>
 <code>drawio</code> · by <a href="https://github.com/jgraph/drawio">JGraph</a> · Apache-2.0 · <a href="apps/drawio/">good to know</a></td>
+<td width="50%" valign="top"><a href="apps/excalidraw/"><img src="apps/excalidraw/listing/room.png" alt="Three people planning a launch on one Excalidraw whiteboard, with their cursors showing"></a>
+<h3>Excalidraw</h3>
+The Excalidraw whiteboard with live rooms and share links kept on your own server.<br><br>
+<code>excalidraw</code> · by <a href="https://github.com/excalidraw/excalidraw">Excalidraw</a> · MIT · <a href="apps/excalidraw/">good to know</a></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="apps/cyberchef/"><img src="apps/cyberchef/listing/recipe.png" alt="A CyberChef recipe decoding Base64"></a>
+<td width="50%" valign="top"><a href="apps/cyberchef/"><img src="apps/cyberchef/listing/recipe.png" alt="A CyberChef recipe that decodes Base64 and formats the JSON inside"></a>
 <h3>CyberChef</h3>
-Decode, decrypt and inspect data. It all runs in the browser, so what you paste goes nowhere.<br><br>
+The toolbox for decoding, decrypting and inspecting data. Everything runs in your browser.<br><br>
 <code>cyberchef</code> · by <a href="https://github.com/gchq/CyberChef">GCHQ</a> · Apache-2.0 · <a href="apps/cyberchef/">good to know</a></td>
+<td width="50%" valign="top"><a href="apps/svgomg/"><img src="apps/svgomg/listing/sign.png" alt="A bakery sign in SVGOMG, with its size before and after and the list of settings"></a>
+<h3>SVGOMG</h3>
+Make SVG files smaller, and see the result as you change the settings. Everything runs in your browser.<br><br>
+<code>svgomg</code> · by <a href="https://github.com/jakearchibald/svgomg">Jake Archibald</a> · MIT · <a href="apps/svgomg/">good to know</a></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><br><h3>Yours next?</h3>
 Is there an app your team can't do without? <a href="#package-an-app-you-like">Package it</a>, or <a href="https://github.com/holmhq/packaged-apps/issues/new?template=app-request.yml">ask for it</a>.</td>
 </tr>
 </table>
+<!-- /apps -->
 
 Every app here:
 
@@ -58,17 +67,16 @@ Give this to your coding agent:
 The [guide](docs/packaging.md) covers the whole job, for agents and people alike. One command starts a package and another builds, installs and tests it:
 
 ```sh
-node scripts/new.mjs svgomg jakearchibald/svgomg
-node scripts/try.mjs svgomg
+node scripts/new.mjs omni-tools iib0011/omni-tools
+node scripts/try.mjs omni-tools
 ```
 
 ### Good ones to start with
 
-All are permissively licensed. Nobody has tried these yet, so the difficulty is a guess from how each one is built.
+All are permissively licensed. Nobody has tried these yet, so the work is a guess from how each one is built.
 
 | App | What it's for | Likely work |
 | --- | --- | --- |
-| [SVGOMG](https://github.com/jakearchibald/svgomg) | Make SVG files smaller | Runs in the browser |
 | [OmniTools](https://github.com/iib0011/omni-tools) | Everyday file, text and image tools | Runs in the browser |
 | [Mermaid Live Editor](https://github.com/mermaid-js/mermaid-live-editor) | Diagrams from text | Runs in the browser |
 | [JupyterLite](https://github.com/jupyterlite/jupyterlite) | Data notebooks | Runs in the browser |

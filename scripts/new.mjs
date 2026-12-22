@@ -26,11 +26,13 @@ const manager = (manifest.packageManager || '').split('+')[0]
 const install = pnpmLock ? `npx --yes ${manager || 'pnpm@10'} install --frozen-lockfile --ignore-scripts` : yarnLock ? `npx --yes ${manager || 'yarn@1.22.22'} install --frozen-lockfile --ignore-scripts` : npmLock ? 'npm ci --ignore-scripts --no-audit --no-fund' : 'TODO: install the locked dependencies'
 const files = ((await github(`/releases/tags/${encodeURIComponent(pick.tag)}`))?.assets || []).filter((a) => /\.zip$/i.test(a.name))
 
+const ahead = await fetch(`https://raw.githubusercontent.com/${slug}/${info.default_branch}/package.json`).then((r) => (r.ok ? r.json() : {})).then((p) => p.version).catch(() => null)
+
 const dir = at('apps', app), title = info.name.slice(0, 32)
 mkdirSync(join(dir, 'test'), { recursive: true }); mkdirSync(join(dir, 'listing'))
 const write = (file, value) => writeFileSync(join(dir, file), typeof value === 'string' ? value : JSON.stringify(value, null, 2) + '\n')
 write('recipe.json', {
-  app, version: `${versionOf(pick.tag)}-holm.1`, title, description: `TODO: one sentence a stranger understands. (${info.description || ''})`, themeColor: '#334155',
+  app, version: `${versionOf(pick.tag)}-holm.1`, title: `TODO: the app's name, as upstream writes it (${title})`, description: `TODO: one sentence a stranger understands. (${info.description || ''})`, themeColor: 'TODO: a colour from the app, like #303f9f',
   upstream: { name: info.name, maker: 'TODO: the person or organization behind it', repo, tag: pick.tag, commit: pick.commit, license },
   changes: 'TODO: what this package changes, or "None to the app."',
   build: { node: '22', env: {}, run: [install, manifest.scripts?.build ? `npm run build` : 'TODO: the build command'] },
@@ -52,6 +54,8 @@ console.log(`apps/${app} is ready to fill in.
   Scripts   ${Object.entries(manifest.scripts || {}).filter(([k]) => /build|generate|export/.test(k)).map(([k, v]) => `${k}: ${v}`).join('\n            ') || 'none found'}
   Node      ${manifest.engines?.node || 'not stated'}${files.length ? `
   Release files, which can save you the build (see "Use a finished release" in the guide):
-${files.map((f) => `            ${f.browser_download_url}  ${(f.size / 1e6).toFixed(0)} MB  ${f.digest || ''}`).join('\n')}` : ''}
+${files.map((f) => `            ${f.browser_download_url}  ${(f.size / 1e6).toFixed(0)} MB  ${f.digest || ''}`).join('\n')}` : ''}${ahead && /^\d/.test(ahead) && ahead !== versionOf(pick.tag) && !wanted ? `
+  Note      upstream's main branch says ${ahead}, but its newest release tag is ${pick.tag}. Packages use tagged releases.` : ''}
 
-Next: read docs/packaging.md, replace every TODO, then run: node scripts/try.mjs ${app}`)
+Next: read docs/packaging.md, then run: node scripts/build.mjs ${app} --fetch
+That puts the source in work/${app}, where you can find what each TODO needs.`)

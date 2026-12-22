@@ -34,7 +34,7 @@ jobs:
       - run: node scripts/try.mjs ${{ matrix.app }} --stay
       - if: failure()
         uses: actions/upload-artifact@v4
-        with: { name: "failed-${{ matrix.app }}", path: .node/fail-*.png, include-hidden-files: true, retention-days: 5 }
+        with: { name: "failed-${{ matrix.app }}", path: "work/failed-${{ matrix.app }}", retention-days: 5 }
       - uses: actions/upload-artifact@v4
         with: { name: "app-${{ matrix.app }}", path: "dist/${{ matrix.app }}", retention-days: 5 }
   publish:
@@ -54,5 +54,5 @@ jobs:
           git config user.name "The Holm Authors"
           git config user.email "authors@holmhq.com"
           node scripts/release.mjs --push
-          git add index.json
-          git diff --cached --quiet || { git commit -qm "index: refresh"; git push -q; }
+          git add index.json README.md
+          git diff --cached --quiet || { git commit -qm "Refresh the index and app list"; git push -q; }

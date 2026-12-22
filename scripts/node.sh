@@ -15,8 +15,12 @@ case "${1:-}" in
       --env development --port "$PORT" --accept-license "$LICENSE" >"$N/init.log"
     nohup env HOLM_ENABLE_DEV_LOGIN=1 HOME="$N/home" HOLM_DB_PATH="$N/data.db" HOLM_GEO_AUTOSYNC=0 "$HOLM" server start --db "$N/data.db" --bind 127.0.0.1 --port "$PORT" >"$N/server.log" 2>&1 &
     echo $! >"$N/pid"
-    for _ in $(seq 60); do curl -s -o /dev/null "http://127.0.0.1:$PORT/" && break; sleep 0.25; done
-    echo "node up on $PORT";;
+    # A node answers 503 while it is still starting.
+    for _ in $(seq 160); do
+      code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PORT/" || true)
+      case "$code" in 000|503) sleep 0.25;; *) echo "node up on $PORT"; exit 0;; esac
+    done
+    echo "the node did not start:" >&2; tail -5 "$N/server.log" >&2; exit 1;;
   deploy) h app deploy "dist/$2" --spec-v1 --host "$2.holm.localhost" --force;;
   people)
     echo '[' >"$N/people-$2.json"; sep=
