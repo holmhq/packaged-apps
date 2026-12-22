@@ -27,6 +27,7 @@
       "category": "Security",
       "featured": false,
       "description": "Drag steps into a recipe to decode, decrypt, compress, compare and inspect data, and see the result as you type.\n\nEverything runs in your browser. What you paste is never sent to the server, which makes it a safe place for a team to look at tokens, logs and suspicious files.",
+      "access": "No accounts. Anyone who can open its address can use it, and nothing they enter reaches the server.",
       "whatsNew": "First package of CyberChef 11.7.0.",
       "screenshots": [
         {
@@ -64,6 +65,7 @@
       "category": "Design",
       "featured": true,
       "description": "Make flowcharts, network maps, org charts and floor plans in the draw.io editor, saved on your own server. Send a link and your team edits the same diagram at the same time.\n\nSign in to keep a list of your diagrams. Anyone who can sign in and has a diagram's link can open and edit it.",
+      "access": "People sign in with your server's sign-in. Anyone signed in who has a diagram's link can edit it.",
       "whatsNew": "First package of draw.io 33.0.7, with saving, sharing and live editing.",
       "screenshots": [
         {
@@ -101,6 +103,7 @@
       "category": "Design",
       "featured": true,
       "description": "Sketch ideas, flows and plans on an endless whiteboard that looks hand-drawn, together with your team. Start a live room and everyone with the link draws at the same time.\n\nRooms and share links are kept on your own server and encrypted before they leave your browser, so not even the server's owner can read them. Your own drawing stays in your browser until you share it.",
+      "access": "No accounts. Anyone who can open its address can draw, and anyone with a room's link can join it.",
       "whatsNew": "First package of Excalidraw 0.18.1, with live rooms and share links on Holm.",
       "screenshots": [
         {
@@ -138,6 +141,7 @@
       "category": "Design",
       "featured": false,
       "description": "Open or paste an SVG and get a smaller one that looks the same. Change a setting and see the picture and the file size change with it.\n\nIt runs in your browser: the drawings you open are never sent to the server, and the app contacts no one else. After the first visit it also works without a connection.",
+      "access": "No accounts. Anyone who can open its address can use it, and their files never reach the server.",
       "whatsNew": "First package of SVGOMG 1.16.0.",
       "screenshots": [
         {
