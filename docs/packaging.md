@@ -24,6 +24,12 @@ It also needs:
 
 ## 2. Start
 
+Get the repository without its tags. Each tag holds a finished app, and together they are large:
+
+```sh
+git clone --no-tags https://github.com/holmhq/packaged-apps && cd packaged-apps
+```
+
 ```sh
 node scripts/new.mjs svgomg jakearchibald/svgomg
 node scripts/build.mjs svgomg --fetch      # puts upstream's source in work/svgomg

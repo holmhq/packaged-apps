@@ -62,7 +62,7 @@ Every app here:
 
 Give this to your coding agent:
 
-> Package **[app]** from **github.com/[owner]/[repo]** for Holm. Clone https://github.com/holmhq/packaged-apps, follow docs/packaging.md, and show me the result before opening a pull request.
+> Package **[app]** from **github.com/[owner]/[repo]** for Holm. Run `git clone --no-tags https://github.com/holmhq/packaged-apps`, follow docs/packaging.md, and show me the result before opening a pull request.
 
 The [guide](docs/packaging.md) covers the whole job, for agents and people alike. One command starts a package and another builds, installs and tests it:
 

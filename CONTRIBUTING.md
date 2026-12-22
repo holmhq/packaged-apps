@@ -6,7 +6,7 @@ Thank you for helping. The most useful thing you can do is package an app you al
 
 The quickest way is to give this to a coding agent:
 
-> Package **[app]** from **github.com/[owner]/[repo]** for Holm. Clone https://github.com/holmhq/packaged-apps, follow docs/packaging.md, and show me the result before opening a pull request.
+> Package **[app]** from **github.com/[owner]/[repo]** for Holm. Run `git clone --no-tags https://github.com/holmhq/packaged-apps`, follow docs/packaging.md, and show me the result before opening a pull request.
 
 By hand, [docs/packaging.md](docs/packaging.md) is the same path. Either way, try the app yourself before you send it.
 
