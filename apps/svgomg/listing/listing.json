@@ -1,7 +1,7 @@
 {
   "subtitle": "Make SVG files smaller",
   "category": "Design",
-  "description": "Open or paste an SVG and get a smaller one that looks the same. Change a setting and see the picture and the file size change with it.\n\nIt runs in your browser: the drawings you open are never sent to the server, and the app contacts no one else. After the first visit it also works without a connection.",
+  "description": "Open or paste an SVG and get a smaller one that looks the same. Change a setting and see the picture and the file size change with it.\n\nIt runs in your browser: the drawings you open are never sent to the server, and the app contacts no one else. On an https address it also works without a connection after the first visit.",
   "access": "No accounts. Anyone who can open its address can use it, and their files never reach the server.",
   "whatsNew": "First package of SVGOMG 1.16.0.",
   "screenshots": [{ "file": "sign.png", "alt": "A bakery sign in SVGOMG, with its size before and after and the list of settings" }]
