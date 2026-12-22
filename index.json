@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "repository": "github.com/holmhq/packaged-apps",
+  "apps": [
+    {
+      "name": "cyberchef",
+      "path": "cyberchef",
+      "version": "11.7.0-holm.1",
+      "tag": "cyberchef/v11.7.0-holm.1",
+      "h1": "h1:lcEQvDjxetVvftGgbQCa+pKAdhUEdQz7VGEvbbAjhYc=",
+      "files": 133,
+      "size": 83473443,
+      "title": "CyberChef",
+      "description": "The toolbox for decoding, decrypting and inspecting data. Everything runs in your browser.",
+      "themeColor": "#1976d2",
+      "upstream": {
+        "name": "CyberChef",
+        "repo": "https://github.com/gchq/CyberChef",
+        "tag": "v11.7.0",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "name": "drawio",
+      "path": "drawio",
+      "version": "33.0.7-holm.1",
+      "tag": "drawio/v33.0.7-holm.1",
+      "h1": "h1:+et/w/GvYgdYcWLPeXbavUJT1gVj8ihByMS3HS0VeSA=",
+      "files": 2520,
+      "size": 91580334,
+      "title": "Diagrams",
+      "description": "Team diagrams with the draw.io editor: saved on your own server and edited together, live.",
+      "themeColor": "#b45309",
+      "upstream": {
+        "name": "draw.io",
+        "repo": "https://github.com/jgraph/drawio",
+        "tag": "v33.0.7",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "name": "excalidraw",
+      "path": "excalidraw",
+      "version": "0.18.1-holm.1",
+      "tag": "excalidraw/v0.18.1-holm.1",
+      "h1": "h1:Df2AsoFpJDf8QWGyBgXQg+Z3KnuCmwdGQFnYTBBuF64=",
+      "files": 382,
+      "size": 21327950,
+      "title": "Excalidraw",
+      "description": "The Excalidraw whiteboard with live rooms and share links kept on your own server.",
+      "themeColor": "#6965db",
+      "upstream": {
+        "name": "Excalidraw",
+        "repo": "https://github.com/excalidraw/excalidraw",
+        "tag": "v0.18.1",
+        "license": "MIT"
+      }
+    }
+  ]
+}
