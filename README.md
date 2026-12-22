@@ -14,6 +14,8 @@ Popular open-source apps, ready to install on a [Holm](https://holmhq.com) node.
 holm @<peer> app install github.com/holmhq/packaged-apps/excalidraw --host draw.example.com
 ```
 
+While this repository is private, Holm's installer cannot read it.
+
 `index.json` names the current version of each app and its checksum, which Holm checks.
 
 ## Good to know

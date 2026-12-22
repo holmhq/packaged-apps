@@ -1,6 +1,6 @@
 {
   "app": "drawio",
-  "version": "33.0.7-holm.1",
+  "version": "33.0.7-holm.2",
   "title": "Diagrams",
   "description": "Team diagrams with the draw.io editor: saved on your own server and edited together, live.",
   "themeColor": "#b45309",
@@ -17,6 +17,7 @@
       "!/src/main/webapp/js/grapheditor/",
       "!/src/main/webapp/mxgraph/src/",
       "!/src/main/webapp/templates/",
+      "!/src/main/webapp/js/integrate.min.js",
       "!/src/main/webapp/WEB-INF/",
       "!/src/main/webapp/META-INF/"
     ]
