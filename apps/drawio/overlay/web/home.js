@@ -21,10 +21,9 @@ async function show() {
     const li = document.createElement("li"), a = document.createElement("a"), b = document.createElement("button");
     a.href = `/open?id=${d.id}`;
     a.append(Object.assign(document.createElement("strong"), { textContent: d.title }), Object.assign(document.createElement("small"), { textContent: `${ago(d.changed)}, by ${d.by}` }));
-    const mine = d.owner === me.name;
-    b.textContent = "Remove";
-    b.setAttribute("aria-label", `Remove ${d.title}`);
-    b.onclick = async () => { if (confirm(mine ? `Delete "${d.title}" for everyone, if it's yours?` : `Remove "${d.title}" from your list?`)) { await api(`/api/diagrams/${d.id}`, { method: "DELETE" }); show(); } };
+    b.textContent = d.mine ? "Delete" : "Remove";
+    b.setAttribute("aria-label", `${b.textContent} ${d.title}`);
+    b.onclick = async () => { if (confirm(d.mine ? `Delete "${d.title}"? Everyone with the link loses it.` : `Remove "${d.title}" from your list? The link still works.`)) { await api(`/api/diagrams/${d.id}`, { method: "DELETE" }); show(); } };
     li.append(a, b);
     return li;
   }));

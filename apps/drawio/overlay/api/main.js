@@ -27,7 +27,7 @@ export default {
     if (path === "/api/diagrams" && method === "GET") {
       const mine = ds.find("people", { member: me.id }, { limit: 500, order: "desc" }).map((row) => row.diagram);
       const rows = mine.length ? ds.find("diagrams", { key: { $in: mine } }, { limit: 500 }) : [];
-      return Response.json(rows.map(view).sort((a, b) => b.changed - a.changed));
+      return Response.json(rows.map((d) => view(d, me)).sort((a, b) => b.changed - a.changed));
     }
     if (path === "/api/diagrams" && method === "POST") {
       const key = crypto.randomUUID().replaceAll("-", ""), title = name((await request.json()).title);
@@ -46,7 +46,7 @@ export default {
     if (!action && method === "GET") {
       if (!ds.findOne("people", { member: me.id, diagram: key })) ds.insert("people", { member: me.id, diagram: key });
       realtime.grant(me.id, channel(key), { ttlMs: 86_400_000 });
-      return Response.json({ ...view(diagram), channel: channel(key), mine: diagram.owner.id === me.id, saved: diagram.saved, patches: since(ds, key, diagram.saved) });
+      return Response.json({ ...view(diagram, me), channel: channel(key), saved: diagram.saved, patches: since(ds, key, diagram.saved) });
     }
     if (action === "file" && method === "GET") {
       const file = diagram.file && s3.get(diagram.file);
@@ -103,7 +103,7 @@ export default {
 };
 
 const name = (title) => String(title || "").trim().slice(0, 120) || "Untitled diagram";
-const view = (d) => ({ id: d.key, title: d.title, owner: d.owner.name, by: d.by, changed: d.changed });
+const view = (d, me) => ({ id: d.key, title: d.title, owner: d.owner.name, mine: d.owner.id === me.id, by: d.by, changed: d.changed });
 const since = (ds, diagram, after) => {
   const out = [];
   let cursor;

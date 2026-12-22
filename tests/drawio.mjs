@@ -46,4 +46,12 @@ ok(saved.saved > 0 && saved.patches.length === 0 && saved.title === 'Network map
 
 await b.goto(at('drawio'))
 await until(async () => (await b.locator('#list').innerText()).includes('Network map'), 'it appears in the teammate\'s list')
+b.on('dialog', (d) => d.accept()); a.on('dialog', (d) => d.accept())
+await b.click('#list button')
+await until(async () => await b.locator('#empty').isVisible(), 'a teammate can take it off their list')
+await a.goto(at('drawio'))
+await until(async () => (await a.locator('#list').innerText()).includes('Network map'), 'and it stays on the owner\'s')
+await a.click('#list button')
+await until(async () => await a.locator('#empty').isVisible(), 'the owner can delete it')
+ok((await c.request.get(at('drawio', `/api/diagrams/${saved.id}`))).status() === 404, 'then it is gone for everyone')
 await finish()
