@@ -1,0 +1,17 @@
+{
+  "name": "svgomg",
+  "title": "SVGOMG",
+  "description": "Make SVG files smaller, and see the result as you change the settings. Everything runs in your browser.",
+  "version": "1.16.0-holm.1",
+  "themeColor": "#303f9f",
+  "web": {
+    "headers": [
+      {
+        "path": "/*",
+        "set": {
+          "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+        }
+      }
+    ]
+  }
+}
