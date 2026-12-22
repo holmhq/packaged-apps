@@ -1,0 +1,63 @@
+{
+  "app": "excalidraw",
+  "version": "0.18.1-holm.1",
+  "title": "Excalidraw",
+  "description": "The Excalidraw whiteboard with live rooms and share links kept on your own server.",
+  "themeColor": "#6965db",
+  "upstream": {
+    "name": "Excalidraw",
+    "repo": "https://github.com/excalidraw/excalidraw",
+    "tag": "v0.18.1",
+    "commit": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
+    "license": "MIT"
+  },
+  "changes": "Upstream source is not edited. The build swaps firebase and socket.io-client for small Holm versions, serves fonts from the app's own address, and leaves out the analytics script and the AI service.",
+  "build": {
+    "node": "22",
+    "add": {
+      "build/holm.vite.config.mts": "excalidraw-app/holm.vite.config.mts",
+      "build/live.ts": "excalidraw-app/holm-live.ts",
+      "build/store.ts": "excalidraw-app/holm-store.ts"
+    },
+    "env": {
+      "VITE_APP_BACKEND_V2_GET_URL": "/api/v2/",
+      "VITE_APP_BACKEND_V2_POST_URL": "/api/v2/post/",
+      "VITE_APP_AI_BACKEND": "/api/ai-off",
+      "VITE_APP_WS_SERVER_URL": "/",
+      "VITE_APP_FIREBASE_CONFIG": "{}",
+      "VITE_APP_DISABLE_SENTRY": "true"
+    },
+    "run": [
+      "npx --yes yarn@1.22.22 install --frozen-lockfile --ignore-scripts --ignore-engines --network-timeout 100000 --silent",
+      "cd excalidraw-app && NODE_OPTIONS=--max-old-space-size=4096 node ../node_modules/vite/bin/vite.js build --config holm.vite.config.mts"
+    ]
+  },
+  "copy": [
+    {
+      "from": "excalidraw-app/build",
+      "to": "web",
+      "skip": [
+        "_headers",
+        "robots.txt",
+        "sitemap.xml",
+        "og-image-3.png"
+      ]
+    },
+    {
+      "from": "packages/excalidraw/fonts/Assistant",
+      "to": "web/fonts/Assistant",
+      "skip": [
+        "index.ts"
+      ]
+    }
+  ],
+  "forbid": [
+    "excalidraw.nyc3.cdn",
+    "scripts.simpleanalyticscdn.com",
+    "https://esm.sh",
+    "firebasestorage.googleapis.com",
+    "oss-collab.excalidraw.com",
+    "json.excalidraw.com",
+    "oss-ai.excalidraw.com"
+  ]
+}

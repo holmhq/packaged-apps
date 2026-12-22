@@ -1,0 +1,1 @@
+{ "ds": { "search": { "exclude": ["patches", "diagrams", "people"] }, "indexes": { "patches": ["diagram"], "people": ["member", "diagram"] } } }

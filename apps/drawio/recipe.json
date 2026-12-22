@@ -1,0 +1,47 @@
+{
+  "app": "drawio",
+  "version": "33.0.7-holm.1",
+  "title": "Diagrams",
+  "description": "Team diagrams with the draw.io editor: saved on your own server and edited together, live.",
+  "themeColor": "#b45309",
+  "upstream": {
+    "name": "draw.io",
+    "repo": "https://github.com/jgraph/drawio",
+    "tag": "v33.0.7",
+    "commit": "1c1cfd357f2c81d99dd441adeea50528736f7525",
+    "license": "Apache-2.0",
+    "sparse": [
+      "/LICENSE",
+      "/src/main/webapp/",
+      "!/src/main/webapp/js/diagramly/",
+      "!/src/main/webapp/js/grapheditor/",
+      "!/src/main/webapp/mxgraph/src/",
+      "!/src/main/webapp/templates/",
+      "!/src/main/webapp/WEB-INF/",
+      "!/src/main/webapp/META-INF/"
+    ]
+  },
+  "changes": "The editor's files are copied as they are, without its development sources, template gallery and service worker. A home page and a small server around it add saving, sharing and live editing through draw.io's own embed messages.",
+  "copy": [
+    {
+      "from": "src/main/webapp",
+      "to": "web/editor",
+      "skip": [
+        "service-worker.js",
+        "workbox-05b6c01b.js",
+        "monday-app-association.json",
+        "onedrive3.html",
+        "teams.html",
+        "vsdxImporter.html",
+        "connect",
+        "js/embed.dev.js",
+        "js/viewer.min.js",
+        "img/lib/azure2"
+      ]
+    },
+    {
+      "from": "src/main/webapp/img/lib/azure2",
+      "to": "api/shapes/azure2"
+    }
+  ]
+}

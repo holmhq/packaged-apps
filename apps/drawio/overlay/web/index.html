@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagrams</title>
+<link rel="stylesheet" href="/app.css">
+<header>
+  <a class="brand" href="/">Diagrams</a>
+  <span id="who"></span>
+</header>
+<main>
+  <section id="hello" hidden>
+    <h1>Draw it together.</h1>
+    <p>Flowcharts, network maps, org charts and floor plans, in the draw.io editor. Everything is saved on this server, and your team can edit at the same time.</p>
+    <a class="button" id="login">Sign in to start</a>
+  </section>
+  <section id="home" hidden>
+    <div class="bar">
+      <h1>Your diagrams</h1>
+      <button class="button" id="new">New diagram</button>
+    </div>
+    <p id="empty" hidden>Nothing here yet. Make one, or open a link someone sends you.</p>
+    <ul id="list"></ul>
+  </section>
+  <p class="foot">Uses the open-source <a href="https://github.com/jgraph/drawio">draw.io</a> editor. Not made or endorsed by draw.io.</p>
+</main>
+<script type="module" src="/home.js"></script>
+</html>

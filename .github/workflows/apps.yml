@@ -1,0 +1,46 @@
+# Build every app from its pinned upstream, install it on a fresh Holm node, use it in a real
+# browser, and only then publish it.
+name: apps
+on:
+  push: { branches: [main], paths-ignore: [index.json, '**.md'] }
+  pull_request:
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { app: excalidraw, tests: "excalidraw excalidraw-links", node: 22 }
+          - { app: drawio, tests: "drawio", node: 22 }
+          - { app: cyberchef, tests: "cyberchef", node: 22 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ matrix.node }}" }
+      - run: npm install --no-audit --no-fund --silent
+      - run: node scripts/build.mjs ${{ matrix.app }}
+      - run: curl -fsSL https://holmhq.com/install.sh | bash -s -- --mode cli && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - run: bash scripts/node.sh up && bash scripts/node.sh cli app validate dist/${{ matrix.app }} --spec-v1 && bash scripts/node.sh deploy ${{ matrix.app }} && bash scripts/node.sh people ${{ matrix.app }}
+      - run: for t in ${{ matrix.tests }}; do node tests/$t.mjs; done
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.app }}", path: "dist/${{ matrix.app }}", retention-days: 5 }
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/download-artifact@v4
+        with: { path: dist }
+      - run: |
+          git config user.name "The Holm Authors"
+          git config user.email "authors@holmhq.com"
+          node scripts/release.mjs --push
+          git add index.json
+          git diff --cached --quiet || { git commit -qm "index: newly released apps"; git push -q; }
