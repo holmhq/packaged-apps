@@ -1,0 +1,7 @@
+{
+  "name": "excalidraw",
+  "title": "Excalidraw",
+  "description": "The Excalidraw whiteboard with live rooms and share links kept on your own server.",
+  "version": "0.18.1-holm.1",
+  "themeColor": "#6965db"
+}
