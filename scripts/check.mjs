@@ -26,7 +26,7 @@ for (const app of only ? [only] : apps()) {
     for (const file of tests(app)) if (!readFileSync(here('test', file), 'utf8').includes('finish()')) say(`test/${file} must end with finish(), which checks for calls to other servers`)
 
     const l = json(here('listing', 'listing.json'))
-    for (const key of ['subtitle', 'category', 'description']) if (!l[key]) say(`listing.json needs "${key}"`)
+    for (const key of ['subtitle', 'category', 'description', 'access']) if (!l[key]) say(`listing.json needs "${key}"`)
     if ((l.description || '').split('\n\n')[0].length > 300) say("the listing's first paragraph is at most 300 characters")
     if (!symbol(app)) say('listing/symbol.svg is missing, or not in the form `holm app identity symbol` writes')
     for (const { file, alt } of l.screenshots || []) {

@@ -39,7 +39,7 @@ write('recipe.json', {
   copy: [{ from: 'TODO: the build output folder', to: 'web', skip: [] }],
 })
 write('README.md', `# ${title}\n\nTODO: what works on Holm, and anything a person should know before installing it.\n`)
-write('listing/listing.json', { subtitle: 'TODO: a few words', category: 'TODO: Productivity, Design, Developer tools, Data, Security or Business', description: 'TODO: two or three plain sentences. The first is what a store shows in a list.', whatsNew: 'First package.', screenshots: [] })
+write('listing/listing.json', { subtitle: 'TODO: a few words', category: 'TODO: Productivity, Design, Developer tools, Data, Security or Business', description: 'TODO: two or three plain sentences. The first is what a store shows in a list.', access: 'TODO: who can use it. Does it have accounts, and what can a stranger with the address do?', whatsNew: 'First package.', screenshots: [] })
 write('test/works.mjs', `import { at, visitor, until, finish } from '../../../scripts/browser.mjs'
 
 // TODO: do the one thing people install this app for, and check the result.

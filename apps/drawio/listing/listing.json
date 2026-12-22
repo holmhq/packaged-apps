@@ -3,6 +3,7 @@
   "category": "Design",
   "featured": true,
   "description": "Make flowcharts, network maps, org charts and floor plans in the draw.io editor, saved on your own server. Send a link and your team edits the same diagram at the same time.\n\nSign in to keep a list of your diagrams. Anyone who can sign in and has a diagram's link can open and edit it.",
+  "access": "People sign in with your server's sign-in. Anyone signed in who has a diagram's link can edit it.",
   "whatsNew": "First package of draw.io 33.0.7, with saving, sharing and live editing.",
   "screenshots": [{ "file": "editor.png", "alt": "A network map open in the draw.io editor, with the diagram's name and a Copy link button above it" }]
 }

@@ -142,7 +142,7 @@ The test node is thrown away afterwards. It accepts Holm's usage licence for you
 
 ## 6. Finish
 
-1. Fill in `listing/listing.json` and add at least one PNG screenshot, 1280 × 800, with made-up data. `apps/*/shots.mjs` show how to take one with a script.
+1. Fill in `listing/listing.json`. In `access`, say who can use the app: Holm gives sign-in only to apps that ask for it, so many packaged apps are open to anyone with the address. Add at least one PNG screenshot, 1280 × 800, with made-up data. `apps/*/shots.mjs` show how to take one with a script.
 2. Add a store icon, `listing/symbol.svg`. Use a plain picture of what the app does, not upstream's logo, which is often a trademark. A filled icon from [Material Design Icons](https://icon-sets.iconify.design/mdi/) works well:
    ```sh
    curl -fsS https://api.iconify.design/mdi/draw.svg -o work/icon.svg
