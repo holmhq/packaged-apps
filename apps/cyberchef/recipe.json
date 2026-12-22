@@ -8,9 +8,11 @@
     "name": "CyberChef",
     "repo": "https://github.com/gchq/CyberChef",
     "tag": "v11.7.0",
-    "commit": "de20b73014936b8ce2c2f1f164e1450f4d11c15b",
+    "commit": "2380912b8dc8bff57db7bee5826f03ce1ea9cbba",
     "license": "Apache-2.0",
-    "sparse": ["/LICENSE"],
+    "sparse": [
+      "/LICENSE"
+    ],
     "file": {
       "url": "https://github.com/gchq/CyberChef/releases/download/v11.7.0/CyberChef_2380912b8dc8bff57db7bee5826f03ce1ea9cbba.zip",
       "sha256": "8860c4eea8b35e6a1d2ab1ad34a207494787fdce4141f7b60b8b3837fb3a7acd"
@@ -18,7 +20,19 @@
   },
   "changes": "None to the app. This is the project's own release build, with its start page renamed to index.html.",
   "copy": [
-    { "from": "release", "to": "web", "skip": ["BundleAnalyzerReport.html", "CyberChef_v11.7.0.html"] },
-    { "from": "release/CyberChef_v11.7.0.html", "to": "web/index.html" }
+    {
+      "from": "release",
+      "to": "web",
+      "skip": [
+        "BundleAnalyzerReport.html",
+        "CyberChef_v11.7.0.html",
+        "index.html.br",
+        "index.html.gz"
+      ]
+    },
+    {
+      "from": "release/CyberChef_v11.7.0.html",
+      "to": "web/index.html"
+    }
   ]
 }
