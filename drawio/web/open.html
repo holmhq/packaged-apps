@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagrams</title>
+<link rel="stylesheet" href="/app.css">
+<body class="editing">
+<header>
+  <a class="brand" href="/" title="All diagrams">Diagrams</a>
+  <input id="title" aria-label="Diagram name" maxlength="120" disabled>
+  <span id="status" role="status"></span>
+  <button class="button quiet" id="share">Copy link</button>
+</header>
+<iframe id="editor" title="Diagram editor"></iframe>
+<p id="problem" hidden></p>
+<script type="module" src="/open.js"></script>
+</html>
