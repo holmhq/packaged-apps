@@ -6,6 +6,7 @@
   "themeColor": "#6965db",
   "upstream": {
     "name": "Excalidraw",
+    "maker": "Excalidraw",
     "repo": "https://github.com/excalidraw/excalidraw",
     "tag": "v0.18.1",
     "commit": "a2ec2889babf7d2295469c6d90ebe77fae57df84",

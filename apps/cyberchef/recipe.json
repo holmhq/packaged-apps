@@ -6,6 +6,7 @@
   "themeColor": "#1976d2",
   "upstream": {
     "name": "CyberChef",
+    "maker": "GCHQ",
     "repo": "https://github.com/gchq/CyberChef",
     "tag": "v11.7.0",
     "commit": "2380912b8dc8bff57db7bee5826f03ce1ea9cbba",

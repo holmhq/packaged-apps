@@ -1,0 +1,7 @@
+{
+  "subtitle": "A whiteboard for sketching together",
+  "category": "Design",
+  "description": "Sketch ideas, flows and plans on an endless whiteboard that looks hand-drawn, together with your team. Start a live room and everyone with the link draws at the same time.\n\nRooms and share links are kept on your own server and encrypted before they leave your browser, so not even the server's owner can read them. Your own drawing stays in your browser until you share it.",
+  "whatsNew": "First package of Excalidraw 0.18.1, with live rooms and share links on Holm.",
+  "screenshots": [{ "file": "room.png", "alt": "Three people planning a launch on one Excalidraw whiteboard, with their cursors showing" }]
+}

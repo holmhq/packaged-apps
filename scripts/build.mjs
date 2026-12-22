@@ -5,20 +5,15 @@
 // build, then lays the recipe's overlay on top. Output: dist/<app>. Upstream is never patched.
 import { createHash } from 'node:crypto'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
-import { dirname, join, relative } from 'node:path'
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { join, relative } from 'node:path'
+import { ROOT, walk } from './recipes.mjs'
 
-const ROOT = new URL('..', import.meta.url).pathname
 const app = process.argv[2], assemble = process.argv.includes('--assemble'), keep = assemble || process.argv.includes('--keep')
 if (!/^[a-z0-9-]+$/.test(app || '')) throw new Error('usage: build.mjs <app> [--keep]')
 const recipeDir = join(ROOT, 'apps', app), recipe = JSON.parse(readFileSync(join(recipeDir, 'recipe.json')))
 const src = join(ROOT, 'work', app), out = join(ROOT, 'dist', app), up = recipe.upstream
 const git = (...args) => execFileSync('git', args, { cwd: src, stdio: ['ignore', 'pipe', 'inherit'] }).toString().trim()
-
-export const walk = (dir, base = dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-  const full = join(dir, entry.name)
-  return entry.isDirectory() ? walk(full, base) : [relative(base, full)]
-})
 
 if (!keep) rmSync(src, { recursive: true, force: true })
 if (!existsSync(src)) {
@@ -60,7 +55,7 @@ if (existsSync(join(recipeDir, 'overlay'))) cpSync(join(recipeDir, 'overlay'), o
 const { title, description, themeColor, version } = recipe
 const extra = existsSync(join(out, 'holm.json')) ? JSON.parse(readFileSync(join(out, 'holm.json'))) : {}
 writeFileSync(join(out, 'holm.json'), JSON.stringify({ name: app, title, description, version, themeColor, ...extra }, null, 2) + '\n')
-const license = ['LICENSE', 'LICENSE.txt', 'LICENSE.md', 'release/LICENSE.txt'].map((f) => join(src, f)).find(existsSync)
+const license = ['LICENSE', 'LICENSE.txt', 'LICENSE.md', 'LICENCE', 'COPYING', 'release/LICENSE.txt'].map((f) => join(src, f)).find(existsSync)
 if (!license) throw new Error('no upstream LICENSE found')
 cpSync(license, join(out, 'LICENSE'))
 writeFileSync(join(out, 'README.md'), `# ${title} for Holm\n\n${description}\n\n- Upstream: ${up.name} ${up.tag}, ${up.repo} at \`${up.commit}\`\n- Licence: ${up.license} (see LICENSE)\n- What Holm's package changes: ${recipe.changes}\n\nAn independent package, not made or endorsed by the ${up.name} project.\n`)
@@ -71,4 +66,6 @@ for (const file of files.filter((f) => /\.(js|mjs|html|css|webmanifest)$/.test(f
   for (const host of recipe.forbid || []) if (text.includes(host)) throw new Error(`${file} still mentions ${host}`)
 }
 if (files.length > 10000 || size > 256 * 2 ** 20) throw new Error(`over Holm's app limits: ${files.length} files, ${size} bytes`)
+const addresses = files.filter((f) => f.startsWith('web/')).reduce((sum, f) => sum + f.length - 2, 0)
+if (addresses > 100_000) throw new Error(`the public file addresses add up to ${addresses} characters and Holm allows 100,000. Leave files out with "skip", or serve some from api/ as apps/drawio does.`)
 console.log(`dist/${app}: ${files.length} files, ${(size / 1e6).toFixed(1)} MB`)

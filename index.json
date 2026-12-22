@@ -8,17 +8,34 @@
       "version": "11.7.0-holm.1",
       "tag": "cyberchef/v11.7.0-holm.1",
       "h1": "h1:lcEQvDjxetVvftGgbQCa+pKAdhUEdQz7VGEvbbAjhYc=",
+      "recipe": "ca200f6858f84b55",
       "files": 133,
       "size": 83473443,
       "title": "CyberChef",
-      "description": "The toolbox for decoding, decrypting and inspecting data. Everything runs in your browser.",
       "themeColor": "#1976d2",
-      "upstream": {
+      "maker": "Holm",
+      "packaged": true,
+      "original": {
         "name": "CyberChef",
-        "repo": "https://github.com/gchq/CyberChef",
-        "tag": "v11.7.0",
+        "maker": "GCHQ",
+        "url": "https://github.com/gchq/CyberChef",
+        "release": "v11.7.0",
         "license": "Apache-2.0"
-      }
+      },
+      "subtitle": "Decode, decrypt and inspect data",
+      "category": "Security",
+      "description": "Drag steps into a recipe to decode, decrypt, compress, compare and inspect data, and see the result as you type.\n\nEverything runs in your browser. What you paste is never sent to the server, which makes it a safe place for a team to look at tokens, logs and suspicious files.",
+      "whatsNew": "First package of CyberChef 11.7.0.",
+      "screenshots": [
+        {
+          "path": "apps/cyberchef/listing/recipe.png",
+          "alt": "A CyberChef recipe that decodes Base64 and formats the JSON inside",
+          "width": 1280,
+          "height": 800,
+          "hash": "913f92bde86f",
+          "size": 99158
+        }
+      ]
     },
     {
       "name": "drawio",
@@ -26,17 +43,34 @@
       "version": "33.0.7-holm.2",
       "tag": "drawio/v33.0.7-holm.2",
       "h1": "h1:SQrSDj+OraZ63cS1nIqvYbPEHBeSvzsMTormJu+m6Io=",
+      "recipe": "b990b6e4070ce725",
       "files": 2519,
       "size": 69088126,
       "title": "Diagrams",
-      "description": "Team diagrams with the draw.io editor: saved on your own server and edited together, live.",
       "themeColor": "#b45309",
-      "upstream": {
+      "maker": "Holm",
+      "packaged": true,
+      "original": {
         "name": "draw.io",
-        "repo": "https://github.com/jgraph/drawio",
-        "tag": "v33.0.7",
+        "maker": "JGraph",
+        "url": "https://github.com/jgraph/drawio",
+        "release": "v33.0.7",
         "license": "Apache-2.0"
-      }
+      },
+      "subtitle": "Team diagrams, edited together",
+      "category": "Design",
+      "description": "Make flowcharts, network maps, org charts and floor plans in the draw.io editor, saved on your own server. Send a link and your team edits the same diagram at the same time.\n\nSign in to keep a list of your diagrams. Anyone who can sign in and has a diagram's link can open and edit it.",
+      "whatsNew": "First package of draw.io 33.0.7, with saving, sharing and live editing.",
+      "screenshots": [
+        {
+          "path": "apps/drawio/listing/editor.png",
+          "alt": "A network map open in the draw.io editor, with the diagram's name and a Copy link button above it",
+          "width": 1280,
+          "height": 800,
+          "hash": "55ef73277a16",
+          "size": 93404
+        }
+      ]
     },
     {
       "name": "excalidraw",
@@ -44,17 +78,34 @@
       "version": "0.18.1-holm.1",
       "tag": "excalidraw/v0.18.1-holm.1",
       "h1": "h1:Df2AsoFpJDf8QWGyBgXQg+Z3KnuCmwdGQFnYTBBuF64=",
+      "recipe": "9b80cb6e926c6020",
       "files": 382,
       "size": 21327950,
       "title": "Excalidraw",
-      "description": "The Excalidraw whiteboard with live rooms and share links kept on your own server.",
       "themeColor": "#6965db",
-      "upstream": {
+      "maker": "Holm",
+      "packaged": true,
+      "original": {
         "name": "Excalidraw",
-        "repo": "https://github.com/excalidraw/excalidraw",
-        "tag": "v0.18.1",
+        "maker": "Excalidraw",
+        "url": "https://github.com/excalidraw/excalidraw",
+        "release": "v0.18.1",
         "license": "MIT"
-      }
+      },
+      "subtitle": "A whiteboard for sketching together",
+      "category": "Design",
+      "description": "Sketch ideas, flows and plans on an endless whiteboard that looks hand-drawn, together with your team. Start a live room and everyone with the link draws at the same time.\n\nRooms and share links are kept on your own server and encrypted before they leave your browser, so not even the server's owner can read them. Your own drawing stays in your browser until you share it.",
+      "whatsNew": "First package of Excalidraw 0.18.1, with live rooms and share links on Holm.",
+      "screenshots": [
+        {
+          "path": "apps/excalidraw/listing/room.png",
+          "alt": "Three people planning a launch on one Excalidraw whiteboard, with their cursors showing",
+          "width": 1280,
+          "height": 800,
+          "hash": "47c9c6913071",
+          "size": 81157
+        }
+      ]
     }
   ]
 }

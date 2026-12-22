@@ -1,4 +1,4 @@
-import { at, visitor, until, finish } from './lib.mjs'
+import { at, visitor, until, finish } from '../../../scripts/browser.mjs'
 
 const colours = (page) => page.evaluate(() => { const c = document.querySelector('canvas.static'); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] < 120 && d[i + 3] > 0) n++; return n })
 const open = async (page, url) => { await page.goto(url); await page.waitForSelector('canvas.interactive') }

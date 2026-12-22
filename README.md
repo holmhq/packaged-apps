@@ -1,40 +1,95 @@
-# Packaged apps for Holm
+<p align="center"><img src="docs/img/hero.png" alt="Open-source apps, ready to run: Excalidraw and draw.io running on Holm" width="100%"></p>
 
-Popular open-source apps, ready to install on a [Holm](https://holmhq.com) node. Upstream source is never edited: each app here is a short recipe that builds a pinned release and puts a small Holm server beside it.
+<h1 align="center">Packaged apps for Holm</h1>
 
-| App | What it is | Runs on Holm with | Upstream |
-| --- | --- | --- | --- |
-| `excalidraw` | Whiteboard | Live rooms, saved rooms and share links, all end-to-end encrypted | [Excalidraw](https://github.com/excalidraw/excalidraw), MIT |
-| `drawio` | Diagrams | Sign-in, saving, sharing by link and live editing | [draw.io](https://github.com/jgraph/drawio), Apache-2.0 |
-| `cyberchef` | Decode, decrypt and inspect data | Nothing extra: it all runs in the browser | [CyberChef](https://github.com/gchq/CyberChef), Apache-2.0 |
+<p align="center">Install an open-source app on your own server with one command.<br>Your team signs in, and your data stays with you.</p>
 
-## Install
+<p align="center"><a href="#install-one">Install one</a> · <a href="#apps">Apps</a> · <a href="#package-an-app-you-like">Package an app</a> · <a href="docs/packaging.md">The guide</a> · <a href="https://holmhq.com">What is Holm?</a></p>
+
+---
+
+[Holm](https://holmhq.com) is one small program that runs all your apps on a server you own. This repository holds well-known open-source apps, made ready for it. We don't fork them: each one is upstream's own release, with a small Holm server beside it.
+
+## Install one
 
 ```sh
-holm @<peer> app install github.com/holmhq/packaged-apps/excalidraw --host draw.example.com
+holm @<your-node> app install github.com/holmhq/packaged-apps/excalidraw --host draw.example.com
 ```
 
-While this repository is private, Holm's installer cannot read it.
+That's all: no containers and no separate database. Holm checks the package against its published checksum first.
 
-`index.json` names the current version of each app and its checksum, which Holm checks.
+New to Holm? [Set up a node](https://holmhq.com) first, or ask your coding agent to do it.
 
-## Good to know
+## Apps
 
-- **Excalidraw** rooms are open to anyone with the link, as on excalidraw.com, and so is starting one. The text-to-diagram AI is off, because it sends text to Excalidraw's own service.
-- When two people draw in Excalidraw at the same instant, one side can show a shape's last step up to 20 seconds late. That is how Excalidraw syncs, not something this package adds.
-- **draw.io** diagrams can be opened and edited by anyone who can sign in to the app and has the link. One diagram can be up to about 900 KB compressed.
-- Holm accepts 1 MiB per request unless its owner raises `runtime.request_body_max_bytes`. Pictures are split to fit; an Excalidraw share link for a very large drawing is not.
-- No app calls any other server on its own. The tests fail if one does. Links a person clicks still go where they say.
+<table>
+<tr>
+<td width="50%" valign="top"><a href="apps/excalidraw/"><img src="apps/excalidraw/listing/room.png" alt="Three people on one Excalidraw whiteboard"></a>
+<h3>Excalidraw</h3>
+A whiteboard for sketching together. Live rooms and share links are encrypted and kept on your server.<br><br>
+<code>excalidraw</code> · by <a href="https://github.com/excalidraw/excalidraw">Excalidraw</a> · MIT · <a href="apps/excalidraw/">good to know</a></td>
+<td width="50%" valign="top"><a href="apps/drawio/"><img src="apps/drawio/listing/editor.png" alt="A network map in the draw.io editor"></a>
+<h3>Diagrams, with draw.io</h3>
+Flowcharts, network maps and org charts. Sign in, send a link, and edit the same diagram at the same time.<br><br>
+<code>drawio</code> · by <a href="https://github.com/jgraph/drawio">JGraph</a> · Apache-2.0 · <a href="apps/drawio/">good to know</a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="apps/cyberchef/"><img src="apps/cyberchef/listing/recipe.png" alt="A CyberChef recipe decoding Base64"></a>
+<h3>CyberChef</h3>
+Decode, decrypt and inspect data. It all runs in the browser, so what you paste goes nowhere.<br><br>
+<code>cyberchef</code> · by <a href="https://github.com/gchq/CyberChef">GCHQ</a> · Apache-2.0 · <a href="apps/cyberchef/">good to know</a></td>
+<td width="50%" valign="top"><br><h3>Yours next?</h3>
+Is there an app your team can't do without? <a href="#package-an-app-you-like">Package it</a>, or <a href="https://github.com/holmhq/packaged-apps/issues/new?template=app-request.yml">ask for it</a>.</td>
+</tr>
+</table>
 
-These are independent packages, not made or endorsed by the upstream projects. Names and logos belong to their owners.
+Every app here:
 
-## How it works
+- **Is upstream's own code.** We pin a release and never edit its source.
+- **Calls nobody by itself.** No analytics, font servers or hosted AI. A test fails if one does.
+- **Is used before it ships.** Each release is built from scratch, installed on a fresh node and used in a real browser, by two people at once where the app is shared.
 
-- `apps/<name>/recipe.json` pins the upstream commit and says how to build it. `overlay/` is what Holm adds; `build/` holds replacements for hosted services.
-- `node scripts/build.mjs <app>` writes a finished app to `dist/<app>`.
-- `bash scripts/node.sh up`, then `deploy <app>` and `people <app>`, gives you a disposable node to try it on. `node tests/<app>.mjs` uses it in a real browser.
-- On `main`, CI builds and tests every app, then publishes each new version as its own tag, `<app>/v<version>`. A tag holds only that app, so installing one never downloads the rest.
+## Package an app you like
 
-To update an app, change the tag, commit and version in its recipe. A build stops if something it replaces has moved upstream. To repackage the same release, raise the number after `-holm.`.
+Give this to your coding agent:
 
-The recipes are MIT licensed. Each packaged app keeps its own licence.
+> Package **[app]** from **github.com/[owner]/[repo]** for Holm. Clone https://github.com/holmhq/packaged-apps, follow docs/packaging.md, and show me the result before opening a pull request.
+
+The [guide](docs/packaging.md) covers the whole job, for agents and people alike. One command starts a package and another builds, installs and tests it:
+
+```sh
+node scripts/new.mjs svgomg jakearchibald/svgomg
+node scripts/try.mjs svgomg
+```
+
+### Good ones to start with
+
+All are permissively licensed. Nobody has tried these yet, so the difficulty is a guess from how each one is built.
+
+| App | What it's for | Likely work |
+| --- | --- | --- |
+| [SVGOMG](https://github.com/jakearchibald/svgomg) | Make SVG files smaller | Runs in the browser |
+| [OmniTools](https://github.com/iib0011/omni-tools) | Everyday file, text and image tools | Runs in the browser |
+| [Mermaid Live Editor](https://github.com/mermaid-js/mermaid-live-editor) | Diagrams from text | Runs in the browser |
+| [JupyterLite](https://github.com/jupyterlite/jupyterlite) | Data notebooks | Runs in the browser |
+| [Actual Budget](https://github.com/actualbudget/actual) | Budgeting | Needs a small sync server |
+| [Kutt](https://github.com/thedevs-network/kutt) | Short links on your own domain | Needs its server rewritten |
+| [Umami](https://github.com/umami-software/umami) | Website analytics | Needs its server rewritten |
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for what we take and how a package gets published.
+
+## How it fits together
+
+```text
+apps/<name>/recipe.json  ─►  build upstream's pinned release
+apps/<name>/overlay/     ─►  add the Holm server and settings
+                         ─►  install on a fresh node, use it in a browser
+                         ─►  publish as the tag <name>/v<version>
+```
+
+- Each tag holds one finished app, so installing one never downloads the others.
+- [`index.json`](index.json) lists the current version of every app, its checksum, who made the original, and its screenshots. A store can be built from that file alone.
+
+## Licence
+
+The recipes and Holm parts are [MIT](LICENSE). Every app keeps its own licence, included in its package. These are independent packages, not made or endorsed by the projects they come from, and names and logos belong to their owners. Report security problems [privately](SECURITY.md).

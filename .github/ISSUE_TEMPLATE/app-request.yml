@@ -1,0 +1,15 @@
+name: Ask for an app
+description: An open-source app you'd like to run on Holm
+labels: [app request]
+body:
+  - type: input
+    id: repo
+    attributes: { label: Its repository, placeholder: "https://github.com/owner/repo" }
+    validations: { required: true }
+  - type: textarea
+    id: use
+    attributes: { label: What would you use it for?, description: "How many people, and which features you couldn't do without." }
+    validations: { required: true }
+  - type: checkboxes
+    id: help
+    attributes: { label: Can you help?, options: [{ label: "I can try packaging it" }, { label: "I can test it" }] }

@@ -1,0 +1,7 @@
+{
+  "subtitle": "Decode, decrypt and inspect data",
+  "category": "Security",
+  "description": "Drag steps into a recipe to decode, decrypt, compress, compare and inspect data, and see the result as you type.\n\nEverything runs in your browser. What you paste is never sent to the server, which makes it a safe place for a team to look at tokens, logs and suspicious files.",
+  "whatsNew": "First package of CyberChef 11.7.0.",
+  "screenshots": [{ "file": "recipe.png", "alt": "A CyberChef recipe that decodes Base64 and formats the JSON inside" }]
+}

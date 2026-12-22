@@ -1,6 +1,6 @@
-import { at, visitor, people, ok, until, finish } from './lib.mjs'
+import { at, visitor, people, ok, until, finish } from '../../../scripts/browser.mjs'
 
-const [asha, ben, chioma] = people(), name = `Network map ${Date.now()}`
+const [asha, ben, chioma] = people('drawio'), name = `Network map ${Date.now()}`
 const editor = (page) => page.frames().find((f) => f.url().includes('/editor/'))
 const ready = (page) => until(() => editor(page)?.locator('.geDiagramContainer').first().isVisible().then(async (v) => v && await page.locator('#status').textContent() === ''), 'the editor opens', 40_000)
 // Adds a shape by pasting its XML, the way a person pastes from another diagram.

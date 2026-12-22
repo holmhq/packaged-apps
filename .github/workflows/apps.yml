@@ -1,49 +1,58 @@
-# Build every app from its pinned upstream, install it on a fresh Holm node, use it in a real
-# browser, and only then publish it.
+# Build changed apps from their pinned upstream, install them on a fresh Holm node, use them in a
+# real browser, and only then publish. Upstream's code never runs in the job that can write.
 name: apps
 on:
-  push: { branches: [main], paths-ignore: [index.json, '**.md'] }
+  push: { branches: [main] }
   pull_request:
   workflow_dispatch:
 permissions: { contents: read }
+concurrency: { group: "apps-${{ github.ref }}", cancel-in-progress: "${{ github.event_name == 'pull_request' }}" }
 jobs:
-  test:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { app: excalidraw, tests: "excalidraw excalidraw-links", node: 22 }
-          - { app: drawio, tests: "drawio", node: 22 }
-          - { app: cyberchef, tests: "cyberchef", node: 22 }
+    outputs: { apps: "${{ steps.plan.outputs.apps }}" }
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0, persist-credentials: false }
+      - run: node scripts/check.mjs
+      - id: plan
+        env: { BASE: "${{ github.event.pull_request.base.sha || github.event.before || '--all' }}" }
+        run: echo "apps=$(node scripts/plan.mjs "$BASE")" | tee -a "$GITHUB_OUTPUT"
+  test:
+    needs: plan
+    if: needs.plan.outputs.apps != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy: { fail-fast: false, matrix: { include: "${{ fromJSON(needs.plan.outputs.apps) }}" } }
+    name: "${{ matrix.app }}"
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
       - uses: actions/setup-node@v4
         with: { node-version: "${{ matrix.node }}" }
-      - run: npm install --no-audit --no-fund --silent
-      - run: node scripts/build.mjs ${{ matrix.app }}
       - run: curl -fsSL https://holmhq.com/install.sh | bash -s -- --mode cli && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-      - run: bash scripts/node.sh up && bash scripts/node.sh cli app validate dist/${{ matrix.app }} --spec-v1 && bash scripts/node.sh deploy ${{ matrix.app }} && bash scripts/node.sh people ${{ matrix.app }}
-      - run: for t in ${{ matrix.tests }}; do node tests/$t.mjs; done
+      - run: node scripts/try.mjs ${{ matrix.app }} --stay
       - if: failure()
         uses: actions/upload-artifact@v4
         with: { name: "failed-${{ matrix.app }}", path: .node/fail-*.png, include-hidden-files: true, retention-days: 5 }
       - uses: actions/upload-artifact@v4
-        with: { name: "${{ matrix.app }}", path: "dist/${{ matrix.app }}", retention-days: 5 }
+        with: { name: "app-${{ matrix.app }}", path: "dist/${{ matrix.app }}", retention-days: 5 }
   publish:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: test
+    needs: [plan, test]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.test.result == 'success' || needs.test.result == 'skipped') && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
-      - uses: actions/download-artifact@v4
-        with: { path: dist }
+      - if: needs.test.result == 'success'
+        uses: actions/download-artifact@v4
+        with: { path: built, pattern: "app-*" }
       - run: |
+          mkdir -p dist
+          for folder in built/app-*; do [ -d "$folder" ] && mv "$folder" "dist/${folder#built/app-}"; done
           git config user.name "The Holm Authors"
           git config user.email "authors@holmhq.com"
           node scripts/release.mjs --push
           git add index.json
-          git diff --cached --quiet || { git commit -qm "index: newly released apps"; git push -q; }
+          git diff --cached --quiet || { git commit -qm "index: refresh"; git push -q; }

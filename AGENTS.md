@@ -1,7 +1,9 @@
 # Agent instructions
 
-- Read `README.md` first. Never edit or patch upstream source: use build settings, aliases, or a wrapper.
-- Only MIT, Apache-2.0, BSD or similarly permissive upstreams. Keep their LICENSE in the package.
-- A package must make no outside calls by itself. Add a browser test that does one real task with two people where the app is shared.
-- No Holm repository source, private docs, secrets or personal details here.
-- Commit as The Holm Authors <authors@holmhq.com>.
+- To package or update an app, follow `docs/packaging.md`. It is the whole job.
+- Never edit or patch upstream's source. Use build settings, aliases or a wrapper.
+- Permissive licences only. Packages make no outside calls by themselves.
+- Everything about an app lives in `apps/<name>/`. Changes to `scripts/` affect every app: rerun all of them.
+- `index.json` and release tags are written by CI. Don't edit them.
+- This repository is public. No secrets, personal details, private Holm source or private documents.
+- Say what doesn't work as plainly as what does.

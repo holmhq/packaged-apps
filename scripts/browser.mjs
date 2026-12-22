@@ -1,12 +1,18 @@
-// Shared by the app tests: real browsers against a real node, and no calls to anywhere else.
+// What app tests use: real browsers against a real Holm node. See docs/packaging.md.
+//   visitor(app, session?)  a page for one person, in their own browser profile
+//   people(app)             three signed-in people: [{ name, session }]
+//   until(check, what, ms)  wait for something to become true
+//   ok(value, what)         something is true now
+//   finish()                end every test with this: it fails on page errors and on any call
+//                           the app made to another server
 import { chromium } from 'playwright-core'
 import { existsSync, readFileSync } from 'node:fs'
 
 const PORT = process.env.PORT || 8493
 export const at = (app, path = '/') => `http://${app}.holm.localhost:${PORT}${path}`
-export const people = () => JSON.parse(readFileSync(new URL('../.node/people.json', import.meta.url)))
+export const people = (app) => JSON.parse(readFileSync(new URL(`../.node/people-${app}.json`, import.meta.url)))
 export const browser = await chromium.launch({
-  executablePath: [process.env.CHROMIUM, '/usr/bin/google-chrome', '/usr/bin/chromium'].find((p) => p && existsSync(p)),
+  executablePath: [process.env.CHROMIUM, chromium.executablePath(), '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/chromium'].find((p) => p && existsSync(p)),
   args: ['--host-resolver-rules=MAP *.holm.localhost 127.0.0.1'],
 })
 const outside = new Set(), errors = [], pages = [], said = []

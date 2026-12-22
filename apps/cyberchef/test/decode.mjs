@@ -1,4 +1,4 @@
-import { at, visitor, until, finish } from './lib.mjs'
+import { at, visitor, until, finish } from '../../../scripts/browser.mjs'
 
 const page = await visitor('cyberchef')
 const output = async () => (await page.locator('#output-text .cm-content').innerText()).trim()

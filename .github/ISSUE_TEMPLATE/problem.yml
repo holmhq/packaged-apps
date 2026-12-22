@@ -1,0 +1,15 @@
+name: Something doesn't work
+description: A problem with a packaged app
+labels: [bug]
+body:
+  - type: input
+    id: app
+    attributes: { label: App and version, placeholder: "excalidraw 0.18.1-holm.1" }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What happened, and what did you expect?, description: "Leave out private data. The browser's console messages help." }
+    validations: { required: true }
+  - type: dropdown
+    id: upstream
+    attributes: { label: Does it happen in the original app too?, options: ["No", "Yes", "I haven't checked"] }

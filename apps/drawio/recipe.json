@@ -6,6 +6,7 @@
   "themeColor": "#b45309",
   "upstream": {
     "name": "draw.io",
+    "maker": "JGraph",
     "repo": "https://github.com/jgraph/drawio",
     "tag": "v33.0.7",
     "commit": "1c1cfd357f2c81d99dd441adeea50528736f7525",
